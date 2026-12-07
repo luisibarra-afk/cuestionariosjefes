@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de Convivios Navideños · Jefes y Subjefes de Grupo</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f4f1ea;
+    --bg-accent:#e9e4d8;
+    --card:#ffffff;
+    --ink:#20231f;
+    --ink-soft:#575c54;
+    --ink-faint:#8a8f85;
+    --line:#dcd7c9;
+    --line-strong:#c3bca9;
+    --pine:#1a4a35;
+    --pine-soft:#2d6b4c;
+    --pine-wash:#eaf2ec;
+    --berry:#9c2a2a;
+    --berry-wash:#fbecea;
+    --gold:#9a7226;
+    --gold-wash:#fdf4e0;
+    --focus:#2d6b4c;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(32,35,31,.05), 0 8px 24px -12px rgba(32,35,31,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --bg:#14171a;
+      --bg-accent:#1b1f22;
+      --card:#1e2226;
+      --ink:#e9ece8;
+      --ink-soft:#a9b0a9;
+      --ink-faint:#7b837c;
+      --line:#2f353a;
+      --line-strong:#434b50;
+      --pine:#7fcfa4;
+      --pine-soft:#5fb98b;
+      --pine-wash:#16271f;
+      --berry:#f09a94;
+      --berry-wash:#2b1d1d;
+      --gold:#e3bd72;
+      --gold-wash:#2a2318;
+      --focus:#7fcfa4;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    padding:0 0 64px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  .top{
+    background:
+      radial-gradient(900px 300px at 85% -40%, rgba(255,255,255,.14), transparent 60%),
+      linear-gradient(165deg, #14402f 0%, #1a4a35 55%, #123526 100%);
+    color:#f3efe4;
+    padding:30px 20px 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .top::after{
+    content:"";
+    position:absolute; inset:auto 0 0 0; height:5px;
+    background:repeating-linear-gradient(90deg,#9c2a2a 0 22px,#f3efe4 22px 44px);
+    opacity:.85;
+  }
+  .top-in{max-width:760px;margin:0 auto}
+  .eyebrow{
+    font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#c8e2d1; margin:0 0 10px; font-weight:600;
+  }
+  .top h1{
+    margin:0 0 10px; font-size:clamp(23px,5.4vw,33px); line-height:1.18;
+    font-weight:700; letter-spacing:-.015em;
+  }
+  .top p{margin:0; color:#d3e4d8; font-size:14.5px; max-width:56ch}
+
+  /* ---------- Contenedor ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Aviso principal ---------- */
+  .alert{
+    margin:-18px 0 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:5px solid var(--berry);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px 18px;
+    position:relative;
+  }
+  .alert h2{
+    margin:0 0 6px; font-size:14.5px; font-weight:700;
+    color:var(--berry); letter-spacing:.01em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .alert p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .alert strong{color:var(--ink)}
+
+  /* ---------- Tarjetas / secciones ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px 18px;
+    margin:0 0 18px;
+  }
+  .card > h2{
+    margin:0 0 4px; font-size:16.5px; font-weight:700; letter-spacing:-.01em;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .num{
+    flex:0 0 auto;
+    width:25px;height:25px;border-radius:50%;
+    background:var(--pine-wash); color:var(--pine);
+    font-size:12.5px; font-weight:700;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid color-mix(in srgb, var(--pine) 25%, transparent);
+  }
+  .card > .hint{margin:0 0 18px 35px; font-size:13.5px; color:var(--ink-faint)}
+
+  /* ---------- Campos ---------- */
+  .field{margin:0 0 17px}
+  .field:last-child{margin-bottom:0}
+  label.lbl, .lbl{
+    display:block; font-size:13.5px; font-weight:600;
+    margin:0 0 7px; color:var(--ink);
+  }
+  .req{color:var(--berry); font-weight:700}
+  .sub{display:block;font-weight:400;font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+
+  input[type=text], input[type=tel], select, textarea{
+    width:100%;
+    font:inherit; font-size:15.5px;
+    color:var(--ink);
+    background:var(--bg-accent);
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    padding:11px 12px;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+    appearance:none;
+  }
+  textarea{min-height:92px;resize:vertical;line-height:1.5}
+  select{
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:calc(100% - 19px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+    background-size:6px 6px, 6px 6px;
+    background-repeat:no-repeat;
+    padding-right:40px;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--focus);
+    background:var(--card);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent);
+  }
+  input::placeholder, textarea::placeholder{color:var(--ink-faint)}
+
+  /* ---------- Opciones tipo tarjeta ---------- */
+  .opts{display:grid;gap:9px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  @media (max-width:430px){ .opts.two{grid-template-columns:1fr} }
+
+  .opt{
+    display:flex; align-items:flex-start; gap:11px;
+    border:1.5px solid var(--line-strong);
+    background:var(--bg-accent);
+    border-radius:11px;
+    padding:12px 13px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  .opt:hover{border-color:var(--pine-soft)}
+  .opt input{
+    appearance:none; margin:1px 0 0; flex:0 0 auto;
+    width:19px;height:19px;border-radius:50%;
+    border:2px solid var(--line-strong);
+    background:var(--card);
+    transition:border-color .15s, box-shadow .15s;
+    cursor:pointer;
+  }
+  .opt input[type=checkbox]{border-radius:5px}
+  .opt input:checked{
+    border-color:var(--pine-soft);
+    box-shadow:inset 0 0 0 4px var(--pine-soft);
+  }
+  .opt input[type=checkbox]:checked{box-shadow:inset 0 0 0 3.5px var(--pine-soft)}
+  .opt input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .opt:has(input:checked){
+    border-color:var(--pine-soft);
+    background:var(--pine-wash);
+  }
+  .opt-txt{font-size:14.5px;font-weight:600;line-height:1.35}
+  .opt-txt small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+  .opt.ack{align-items:flex-start}
+  .opt.ack .opt-txt{font-weight:500;font-size:13.5px}
+
+  /* ---------- Paneles condicionales ---------- */
+  .panel{
+    margin-top:16px;
+    border-top:1px dashed var(--line-strong);
+    padding-top:17px;
+    animation:slide .22s ease;
+  }
+  @keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .panel[hidden]{display:none}
+
+  /* ---------- Recordatorios ---------- */
+  .remind{
+    display:flex; gap:11px; align-items:flex-start;
+    border-radius:11px; padding:13px 14px; margin:0 0 13px;
+    font-size:13.5px; line-height:1.5;
+  }
+  .remind .ic{flex:0 0 auto;font-size:17px;line-height:1.2}
+  .remind b{display:block;margin-bottom:2px}
+  .remind.time{background:var(--gold-wash);color:var(--ink-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+  .remind.time b{color:var(--gold)}
+  .remind.tree{background:var(--berry-wash);color:var(--ink-soft);border:1px solid color-mix(in srgb,var(--berry) 32%,transparent)}
+  .remind.tree b{color:var(--berry)}
+
+  /* ---------- Cálculo de horario ---------- */
+  .calc{
+    margin:9px 0 0; padding:9px 12px;
+    background:var(--pine-wash);
+    border:1px solid color-mix(in srgb, var(--pine) 26%, transparent);
+    border-radius:9px;
+    font-size:13.5px; color:var(--ink-soft);
+  }
+  .calc b{color:var(--pine)}
+  .calc[hidden]{display:none}
+
+  /* ---------- Errores ---------- */
+  .err{
+    display:none; margin-top:6px; font-size:12.5px; font-weight:600; color:var(--berry);
+  }
+  .field.bad .err{display:block}
+  .field.bad input, .field.bad select, .field.bad textarea{
+    border-color:var(--berry);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--berry) 16%, transparent);
+  }
+  .field.bad .opts .opt{border-color:color-mix(in srgb, var(--berry) 55%, var(--line-strong))}
+
+  /* ---------- Botón ---------- */
+  .actions{margin-top:22px}
+  button.send{
+    width:100%;
+    font:inherit; font-size:16px; font-weight:700; letter-spacing:.01em;
+    color:#f3efe4;
+    background:linear-gradient(170deg,#216e4e,#1a4a35);
+    border:none; border-radius:12px;
+    padding:15px 18px;
+    cursor:pointer;
+    box-shadow:0 2px 0 #10301f, 0 10px 24px -12px rgba(26,74,53,.8);
+    transition:transform .08s, filter .15s;
+  }
+  button.send:hover{filter:brightness(1.08)}
+  button.send:active{transform:translateY(1px)}
+  button.send:disabled{opacity:.6;cursor:progress;filter:none}
+  button.send:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .legal{margin:12px 2px 0;font-size:12.5px;color:var(--ink-faint);text-align:center}
+
+  .formerr{
+    display:none; margin:14px 0 0;
+    background:var(--berry-wash); color:var(--berry);
+    border:1px solid color-mix(in srgb,var(--berry) 35%,transparent);
+    border-radius:10px; padding:12px 14px; font-size:13.5px; font-weight:600;
+  }
+  .formerr.on{display:block}
+
+  /* ---------- Pantalla de éxito ---------- */
+  .done{display:none;text-align:center;padding:30px 20px 10px}
+  .done.on{display:block;animation:slide .3s ease}
+  .done .tick{
+    width:62px;height:62px;margin:0 auto 18px;border-radius:50%;
+    background:var(--pine-wash);color:var(--pine);
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+    border:1px solid color-mix(in srgb,var(--pine) 28%,transparent);
+  }
+  .done h2{margin:0 0 8px;font-size:21px}
+  .done p{margin:0 auto 10px;max-width:46ch;font-size:14.5px;color:var(--ink-soft)}
+  .folio{
+    display:inline-block;margin-top:6px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+    font-size:13px;background:var(--bg-accent);border:1px solid var(--line);
+    border-radius:8px;padding:7px 12px;color:var(--ink-soft);
+  }
+  .again{
+    margin-top:22px;background:none;border:1.5px solid var(--line-strong);
+    color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+    border-radius:10px;padding:11px 20px;cursor:pointer;
+  }
+  .again:hover{border-color:var(--pine-soft);color:var(--pine)}
+
+  .foot{max-width:760px;margin:26px auto 0;padding:0 18px;font-size:12px;color:var(--ink-faint);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow">Jefes y Subjefes de Grupo · Diciembre 2026</p>
+    <h1>Registro de convivios navideños</h1>
+    <p>Llena este cuestionario una sola vez por grupo. La información se registra automáticamente para la organización de las actividades.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="alert">
+    <h2>📌 Aviso importante para todos los grupos</h2>
+    <p>El <strong>encendido del árbol</strong> será el <strong>miércoles 09 de diciembre a las 6:00 p.m.</strong> A esa hora <strong>se suspenden todos los convivios</strong> para dar paso al encendido del árbol.</p>
+  </div>
+
+  <form id="form" novalidate>
+
+    <!-- 1. Quién contesta -->
+    <section class="card">
+      <h2><span class="num">1</span> ¿Quién contesta?</h2>
+      <p class="hint">Indica tu cargo dentro del grupo y selecciona tu grupo.</p>
+
+      <div class="field" id="f-cargo">
+        <span class="lbl">Cargo <span class="req">*</span></span>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="cargo" value="Jefe de grupo"><span class="opt-txt">Jefe de grupo</span></label>
+          <label class="opt"><input type="radio" name="cargo" value="Subjefe de grupo"><span class="opt-txt">Subjefe de grupo</span></label>
+        </div>
+        <p class="err">Selecciona si eres jefe o subjefe de grupo.</p>
+      </div>
+
+      <div class="field" id="f-grupo">
+        <label class="lbl" for="grupo">Grupo <span class="req">*</span>
+          <span class="sub">Búscalo por semestre, carrera y turno.</span>
+        </label>
+        <select id="grupo" name="grupo"><option value="">— Selecciona tu grupo —</option></select>
+        <p class="err">Selecciona tu grupo.</p>
+      </div>
+    </section>
+
+    <!-- 2. Datos personales -->
+    <section class="card">
+      <h2><span class="num">2</span> Tus datos</h2>
+      <p class="hint">Escribe tu nombre completo empezando por los apellidos.</p>
+
+      <div class="field" id="f-ap">
+        <label class="lbl" for="apPaterno">Apellido paterno <span class="req">*</span></label>
+        <input type="text" id="apPaterno" name="apPaterno" autocomplete="family-name" placeholder="Ej. Hernández">
+        <p class="err">Escribe tu apellido paterno.</p>
+      </div>
+
+      <div class="field" id="f-am">
+        <label class="lbl" for="apMaterno">Apellido materno <span class="req">*</span></label>
+        <input type="text" id="apMaterno" name="apMaterno" placeholder="Ej. Ramírez">
+        <p class="err">Escribe tu apellido materno.</p>
+      </div>
+
+      <div class="field" id="f-nom">
+        <label class="lbl" for="nombres">Nombre(s) <span class="req">*</span></label>
+        <input type="text" id="nombres" name="nombres" autocomplete="given-name" placeholder="Ej. María Fernanda">
+        <p class="err">Escribe tu nombre o nombres.</p>
+      </div>
+
+      <div class="field" id="f-cel">
+        <label class="lbl" for="celular">Número de teléfono celular <span class="req">*</span>
+          <span class="sub">10 dígitos, sin espacios ni guiones.</span>
+        </label>
+        <input type="tel" id="celular" name="celular" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="7711234567">
+        <p class="err">Escribe un celular válido de 10 dígitos.</p>
+      </div>
+    </section>
+
+    <!-- 3. Convivio -->
+    <section class="card">
+      <h2><span class="num">3</span> ¿Su grupo va a realizar convivio?</h2>
+      <p class="hint">Según tu respuesta se abrirán las preguntas que correspondan.</p>
+
+      <div class="field" id="f-convivio">
+        <span class="lbl">Respuesta <span class="req">*</span></span>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="convivio" value="Sí"><span class="opt-txt">Sí<small>Vamos a realizarlo</small></span></label>
+          <label class="opt"><input type="radio" name="convivio" value="No"><span class="opt-txt">No<small>No lo vamos a realizar</small></span></label>
+        </div>
+        <p class="err">Indica si habrá convivio o no.</p>
+      </div>
+
+      <!-- Rama: NO -->
+      <div class="panel" id="panel-no" hidden>
+        <div class="field" id="f-motivo">
+          <label class="lbl" for="motivo">¿Cuál es el motivo por el que no habrá convivio? <span class="req">*</span>
+            <span class="sub">Explica brevemente la razón acordada por el grupo.</span>
+          </label>
+          <textarea id="motivo" name="motivo" placeholder="Escribe aquí el motivo…"></textarea>
+          <p class="err">Escribe el motivo (al menos 10 caracteres).</p>
+        </div>
+      </div>
+
+      <!-- Rama: SÍ -->
+      <div class="panel" id="panel-si" hidden>
+
+        <div class="remind time">
+          <span class="ic">⏱️</span>
+          <span><b>Recuerda: disponen de 1 hora con 30 minutos (1:30 h)</b>
+          Ese es el tiempo máximo autorizado para realizar el convivio. Organícense para iniciar y terminar dentro de ese lapso.</span>
+        </div>
+
+        <div class="remind tree">
+          <span class="ic">🎄</span>
+          <span><b>Encendido del árbol: miércoles 09 de diciembre, 6:00 p.m.</b>
+          A las 6:00 p.m. se suspenden los convivios para dar paso al encendido del árbol.</span>
+        </div>
+
+        <div class="field" id="f-docente">
+          <label class="lbl" for="docente">¿Con qué docente van a realizar el convivio? <span class="req">*</span>
+            <span class="sub">Debe ser un docente que les dé clase en ese horario.</span>
+          </label>
+          <select id="docente" name="docente"><option value="">— Selecciona al docente —</option></select>
+          <p class="err">Selecciona al docente con quien realizarán el convivio.</p>
+        </div>
+
+        <div class="field" id="f-docotro" hidden>
+          <label class="lbl" for="docenteOtro">Escribe su nombre <span class="req">*</span>
+            <span class="sub">No necesitas el nombre completo: con el nombre o el apellido con el que lo conocen basta.</span>
+          </label>
+          <input type="text" id="docenteOtro" name="docenteOtro" placeholder="Ej. Mtra. Laura">
+          <p class="err">Escribe el nombre del docente.</p>
+        </div>
+
+        <div class="field" id="f-hora">
+          <label class="lbl" for="hora">¿Aproximadamente a qué hora lo van a realizar? <span class="req">*</span>
+            <span class="sub">Elige la hora de inicio. Solo aparecen horarios que permiten completar la 1:30 h antes del encendido del árbol.</span>
+          </label>
+          <select id="hora" name="hora"><option value="">— Primero selecciona tu grupo —</option></select>
+          <p class="calc" id="calc" hidden></p>
+          <p class="err">Selecciona la hora aproximada de inicio.</p>
+        </div>
+
+        <div class="field" id="f-lugar">
+          <label class="lbl" for="lugar">¿Dónde se llevará a cabo el convivio? <span class="req">*</span>
+            <span class="sub" id="lugar-sub">Elige el aula. Si será en un taller u otra área, selecciona "Otro".</span>
+          </label>
+          <select id="lugar" name="lugar"><option value="">— Selecciona el lugar —</option></select>
+          <p class="err">Selecciona el lugar del convivio.</p>
+        </div>
+
+        <div class="field" id="f-lugarotro" hidden>
+          <label class="lbl" for="lugarOtro">Escribe el nombre del taller, aula o área <span class="req">*</span></label>
+          <input type="text" id="lugarOtro" name="lugarOtro" placeholder="Ej. Taller de Mecatrónica">
+          <p class="err">Escribe dónde se llevará a cabo el convivio.</p>
+        </div>
+
+        <div class="field" id="f-traer">
+          <label class="lbl" for="traer">¿Qué van a traer? <span class="req">*</span>
+            <span class="sub">Anota la comida, bebidas, música, decoración, vasos, platos, etc.</span>
+          </label>
+          <textarea id="traer" name="traer" placeholder="Ej. Pozole, refrescos, vasos y platos desechables, bocina, piñata…"></textarea>
+          <p class="err">Describe qué van a traer (al menos 10 caracteres).</p>
+        </div>
+
+        <div class="field" id="f-ack">
+          <div class="opts">
+            <label class="opt ack">
+              <input type="checkbox" id="ack" name="ack">
+              <span class="opt-txt">Confirmo que el grupo está enterado de que disponemos de <strong>1:30 h</strong> para el convivio y de que el <strong>miércoles 09 de diciembre a las 6:00 p.m.</strong> se suspenden los convivios para el encendido del árbol. <span class="req">*</span></span>
+            </label>
+          </div>
+          <p class="err">Debes confirmar que están enterados.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="send" id="btn">Enviar respuestas</button>
+      <p class="formerr" id="formerr"></p>
+      <p class="legal">Al enviar, tus respuestas quedan registradas para la organización de las actividades de diciembre.</p>
+    </div>
+
+  </form>
+
+  <!-- Éxito -->
+  <div class="done" id="done">
+    <div class="tick">✓</div>
+    <h2>¡Respuestas registradas!</h2>
+    <p id="done-msg">Gracias. Tu registro quedó guardado correctamente.</p>
+    <p><span class="folio" id="folio"></span></p>
+    <button type="button" class="again" id="again">Registrar otro grupo</button>
+  </div>
+
+  <p class="foot">Horarios base: agosto 2026 · 1.º, 3.º y 5.º semestre</p>
+</div>
+
+<script>
+/* =======================================================================
+   CONFIGURACIÓN
+   -----------------------------------------------------------------------
+   Si abres este archivo como página independiente (GitHub Pages, hosting,
+   etc.), pega aquí la URL /exec de tu implementación de Apps Script.
+   Si publicas el formulario DESDE Apps Script, no necesitas tocar nada:
+   el envío usa google.script.run automáticamente.
+   ======================================================================= */
+var ENDPOINT = "PEGA_AQUI_LA_URL_DEL_APPS_SCRIPT";
+
+/* ---------------------------- Datos ---------------------------- */
+var GRUPOS = [
+  // 1.er semestre
+  {c:"1AMARH", sem:"1.º", car:"Administración de Recursos Humanos", t:"Matutino",   aula:"Aula 6"},
+  {c:"1AVARH", sem:"1.º", car:"Administración de Recursos Humanos", t:"Vespertino", aula:"Aula 6"},
+  {c:"1BMTSO", sem:"1.º", car:"Trabajo Social",                     t:"Matutino",   aula:"Aula 3"},
+  {c:"1BVTSO", sem:"1.º", car:"Trabajo Social",                     t:"Vespertino", aula:"Aula 3"},
+  {c:"1CMARQ", sem:"1.º", car:"Arquitectura",                       t:"Matutino",   aula:"Aula 17"},
+  {c:"1CVARQ", sem:"1.º", car:"Arquitectura",                       t:"Vespertino", aula:"Aula 17"},
+  {c:"1DMPRO", sem:"1.º", car:"Programación",                       t:"Matutino",   aula:"Aula 11"},
+  {c:"1DVPRO", sem:"1.º", car:"Programación",                       t:"Vespertino", aula:"Aula 11"},
+  {c:"1EMELE", sem:"1.º", car:"Electricidad",                       t:"Matutino",   aula:"Aula 14"},
+  {c:"1EVMEC", sem:"1.º", car:"Mecatrónica",                        t:"Vespertino", aula:"Aula 14"},
+  {c:"1FVCIB", sem:"1.º", car:"Ciberseguridad",                     t:"Vespertino", aula:"Aula 19"},
+  // 3.er semestre
+  {c:"3AMARH", sem:"3.º", car:"Administración de Recursos Humanos", t:"Matutino",   aula:"Aula 4"},
+  {c:"3AVARH", sem:"3.º", car:"Administración de Recursos Humanos", t:"Vespertino", aula:"Aula 4"},
+  {c:"3AMTSO", sem:"3.º", car:"Trabajo Social",                     t:"Matutino",   aula:"Aula 1"},
+  {c:"3AVTSO", sem:"3.º", car:"Trabajo Social",                     t:"Vespertino", aula:"Aula 1"},
+  {c:"3AMARQ", sem:"3.º", car:"Arquitectura",                       t:"Matutino",   aula:"Aula 12"},
+  {c:"3AVARQ", sem:"3.º", car:"Arquitectura",                       t:"Vespertino", aula:"Aula 12"},
+  {c:"3AMPRO", sem:"3.º", car:"Programación",                       t:"Matutino",   aula:"Aula 9"},
+  {c:"3AVPRO", sem:"3.º", car:"Programación",                       t:"Vespertino", aula:"Aula 9"},
+  {c:"3AMELE", sem:"3.º", car:"Electricidad",                       t:"Matutino",   aula:"Aula 7"},
+  {c:"3AVMEC", sem:"3.º", car:"Mecatrónica",                        t:"Vespertino", aula:"Aula 7"},
+  {c:"3AMCIB", sem:"3.º", car:"Ciberseguridad",                     t:"Matutino",   aula:"Aula 19"},
+  // 5.º semestre
+  {c:"5AMARH", sem:"5.º", car:"Administración de Recursos Humanos", t:"Matutino",   aula:"Aula 5"},
+  {c:"5AVARH", sem:"5.º", car:"Administración de Recursos Humanos", t:"Vespertino", aula:"Aula 5"},
+  {c:"5AMTSO", sem:"5.º", car:"Trabajo Social",                     t:"Matutino",   aula:"Aula 2"},
+  {c:"5AVTSO", sem:"5.º", car:"Trabajo Social",                     t:"Vespertino", aula:"Aula 2"},
+  {c:"5AMARQ", sem:"5.º", car:"Arquitectura",                       t:"Matutino",   aula:"Aula 16"},
+  {c:"5AVARQ", sem:"5.º", car:"Arquitectura",                       t:"Vespertino", aula:"Aula 16"},
+  {c:"5AMPRO", sem:"5.º", car:"Programación",                       t:"Matutino",   aula:"Aula 10"},
+  {c:"5AVPRO", sem:"5.º", car:"Programación",                       t:"Vespertino", aula:"Aula 10"},
+  {c:"5AMELE", sem:"5.º", car:"Electricidad",                       t:"Matutino",   aula:"Aula 15"},
+  {c:"5AVMEC", sem:"5.º", car:"Mecatrónica",                        t:"Vespertino", aula:"Aula 15"}
+];
+
+var DOCENTES = [
+  "ARQ. ALEJANDRO ARRIETA LÓPEZ",
+  "ARQ. GERMÁN RAMÍREZ HINOJOSA",
+  "ARQ. VÍCTOR MANUEL GÓMEZ ESPEJEL",
+  "C. VÍCTOR HUGO GALVÁN ZAVALA",
+  "DR. EDWIN CHOFO ORTEGA DE LA CRUZ",
+  "DRA. PATRICIA MUNIVE CORTEZ",
+  "ING. AARÓN JIMÉNEZ HERNÁNDEZ",
+  "ING. ALFONSO DE JESÚS HERNÁNDEZ BUTANDA",
+  "ING. CONSUELO MORGADO ISLAS",
+  "ING. FLOR HERNÁNDEZ PADILLA",
+  "ING. GREGORIO CUEVAS NERI",
+  "ING. JESSICA GISELA LÓPEZ ORTEGA",
+  "ING. JOSÉ DE JESÚS RUIZ FLORES",
+  "ING. LUIS EDUARDO ESCUDERO RODRÍGUEZ",
+  "ING. MAGDALENA CASTELÁN MARTÍNEZ",
+  "ING. MARÍA BUTRÓN VENEGAS",
+  "ING. STEPHANY GARRIDO FLORES",
+  "ING. VALENTÍN LEÓN SANTOS",
+  "LIC. ALICIA VELÁZQUEZ ISLAS",
+  "LIC. ALMA VIRIDIANA MARTÍNEZ GUZMÁN",
+  "LIC. AMALIA ZOBEYDAH FLORES BARRERA",
+  "LIC. ANGÉLICA MARÍA SÁNCHEZ CERÓN",
+  "LIC. BETTY CAMARGO APARICIO",
+  "LIC. ELMA ÁNGELES HERNÁNDEZ",
+  "LIC. FÁTIMA JUDITH VÁZQUEZ ROMERO",
+  "LIC. GUILLERMO MIRANDA FLORES",
+  "LIC. IMELDA GÓMEZ JIMÉNEZ",
+  "LIC. JORGE LUIS NÁJERA ELIZALDE",
+  "LIC. JOSÉ MARTÍN MERCHÁN PAREDES",
+  "LIC. JUAN CARLOS ORTEGA ROMERO",
+  "LIC. JUANA INÉS ALANÍS BETANCOURT",
+  "LIC. LILIANA DÍAZ TENORIO",
+  "LIC. LUCILA MENDOZA GONZÁLEZ",
+  "LIC. LUIS EDUARDO IBARRA HERNÁNDEZ",
+  "LIC. MA. ANGELINA ROBLEDO GODÍNEZ",
+  "LIC. MARÍA DEL ROSARIO MORA MONROY",
+  "LIC. MARÍA SOLEDAD MACEDO SOTO",
+  "LIC. MARITZA GUTIÉRREZ CORTÉS",
+  "LIC. MÓNICA ELENA GARCÍA OLVERA",
+  "LIC. RAFAEL EDUARDO FERNÁNDEZ SOLÍS",
+  "LIC. RODRIGO GUILLERMO HERNÁNDEZ ESCORZA",
+  "LIC. SILVIA NAYELI FRANCO CRUZ",
+  "LIC. SONIA MENDOZA TORRES",
+  "LIC. VIANEY MARES MENDOZA",
+  "LIC. VÍCTOR HUGO CRUZ CONTRERAS",
+  "M. EN C. RICARDO MÉNDEZ OLVERA",
+  "MTRA. PATRICIA SIMÓN BASTIDA",
+  "MTRO. JORGE LUIS NERI TREJO",
+  "MTRO. JOSÉ PABLO OZORNIO SUÁREZ",
+  "MTRO. PEDRO MALDONADO VARGAS"
+];
+
+/* ---------------------------- Utilidades ---------------------------- */
+var $ = function(id){ return document.getElementById(id); };
+
+function poblar(){
+  var selG = $("grupo"), semActual = null, og = null;
+  GRUPOS.forEach(function(g){
+    if(g.sem !== semActual){
+      semActual = g.sem;
+      og = document.createElement("optgroup");
+      og.label = semActual + " semestre";
+      selG.appendChild(og);
+    }
+    var o = document.createElement("option");
+    o.value = g.c;
+    o.textContent = g.c + " · " + g.car + " · " + g.t;
+    og.appendChild(o);
+  });
+
+  var selD = $("docente");
+  var ogd = document.createElement("optgroup");
+  ogd.label = "Docentes de la plantilla";
+  DOCENTES.forEach(function(n){
+    var o = document.createElement("option");
+    o.value = n; o.textContent = n;
+    ogd.appendChild(o);
+  });
+  selD.appendChild(ogd);
+  var ogo = document.createElement("optgroup");
+  ogo.label = "Otro";
+  var oo = document.createElement("option");
+  oo.value = "__OTRO__"; oo.textContent = "Otro docente (escribir el nombre)";
+  ogo.appendChild(oo);
+  selD.appendChild(ogo);
+
+  var selL = $("lugar");
+  var ogl = document.createElement("optgroup");
+  ogl.label = "Aulas";
+  for(var i = 1; i <= 20; i++){
+    ogl.appendChild(new Option("Aula " + i, "Aula " + i));
+  }
+  selL.appendChild(ogl);
+  var ogl2 = document.createElement("optgroup");
+  ogl2.label = "Otro";
+  ogl2.appendChild(new Option("Otro: taller, área u otro espacio", "__OTRO__"));
+  selL.appendChild(ogl2);
+}
+poblar();
+
+/* ---------------------------- Lógica condicional ---------------------------- */
+function onConvivio(){
+  var v = (document.querySelector('input[name="convivio"]:checked') || {}).value;
+  $("panel-si").hidden = (v !== "Sí");
+  $("panel-no").hidden = (v !== "No");
+  if(v){ limpiar($("f-convivio")); }
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="convivio"]'), function(r){
+  r.addEventListener("change", onConvivio);
+});
+
+$("docente").addEventListener("change", function(){
+  var otro = this.value === "__OTRO__";
+  $("f-docotro").hidden = !otro;
+  if(!otro){ $("docenteOtro").value = ""; limpiar($("f-docotro")); }
+  limpiar($("f-docente"));
+});
+
+/* ---- Horario: el convivio dura 1:30 h y a las 18:00 inicia el encendido ---- */
+var DURACION = 90;                                      // minutos
+var TOPE     = 18 * 60;                                 // 6:00 p.m., encendido del árbol
+var INICIO   = { "Matutino": 7 * 60, "Vespertino": 11 * 60 };  // primera hora de cada turno
+
+function hhmm(min){
+  var h = Math.floor(min / 60), m = min % 60;
+  var suf = h < 12 ? "a.m." : "p.m.";
+  var h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ":" + (m < 10 ? "0" : "") + m + " " + suf;
+}
+
+function grupoActual(){
+  var clave = $("grupo").value;
+  return GRUPOS.filter(function(x){ return x.c === clave; })[0] || null;
+}
+
+function poblarHoras(){
+  var sel = $("hora"), g = grupoActual();
+  var previo = sel.value;
+  sel.innerHTML = "";
+
+  if(!g){
+    sel.appendChild(new Option("— Primero selecciona tu grupo —", ""));
+    $("calc").hidden = true;
+    return;
+  }
+
+  var desde = INICIO[g.t];
+  sel.appendChild(new Option("— Selecciona la hora de inicio —", ""));
+
+  for(var m = desde; m + DURACION <= TOPE; m += 30){
+    var o = new Option(hhmm(m) + "  →  termina " + hhmm(m + DURACION), String(m));
+    sel.appendChild(o);
+  }
+
+  // Conserva la elección previa si sigue siendo válida.
+  if(previo){
+    sel.value = previo;
+    if(sel.value !== previo){ sel.value = ""; }
+  }
+  mostrarCalculo();
+}
+
+function mostrarCalculo(){
+  var v = $("hora").value, c = $("calc"), g = grupoActual();
+  if(!v || !g){ c.hidden = true; return; }
+  var ini = parseInt(v, 10), fin = ini + DURACION;
+  var cierre = fin === TOPE
+    ? " Justo a esa hora inicia el encendido del árbol."
+    : "";
+  c.innerHTML = "🕑 El convivio iría de las <b>" + hhmm(ini) + "</b> a las <b>" + hhmm(fin) +
+                "</b> (1 h 30 min)." + cierre;
+  c.hidden = false;
+}
+
+$("grupo").addEventListener("change", poblarHoras);
+$("hora").addEventListener("change", mostrarCalculo);
+
+/* ---- Lugar ---- */
+function pistaLugar(){
+  var g = grupoActual();
+  $("lugar-sub").textContent = g
+    ? "Según el horario, tu grupo está en " + g.aula + ". Si será en un taller u otra área, selecciona \"Otro\"."
+    : "Elige el aula. Si será en un taller u otra área, selecciona \"Otro\".";
+}
+$("grupo").addEventListener("change", pistaLugar);
+
+$("lugar").addEventListener("change", function(){
+  var otro = this.value === "__OTRO__";
+  $("f-lugarotro").hidden = !otro;
+  if(!otro){ $("lugarOtro").value = ""; limpiar($("f-lugarotro")); }
+  limpiar($("f-lugar"));
+});
+
+$("celular").addEventListener("input", function(){
+  this.value = this.value.replace(/[^\d]/g, "").slice(0, 10);
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("#form input, #form select, #form textarea"), function(el){
+  el.addEventListener("input", function(){ limpiar(el.closest(".field")); });
+  el.addEventListener("change", function(){ limpiar(el.closest(".field")); });
+});
+
+function limpiar(field){ if(field) field.classList.remove("bad"); }
+function marcar(field){ if(field) field.classList.add("bad"); return field; }
+
+/* ---------------------------- Validación ---------------------------- */
+function validar(){
+  var malos = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".field"), limpiar);
+  $("formerr").classList.remove("on");
+
+  function req(id, ok){ if(!ok){ malos.push(marcar($(id))); } }
+
+  req("f-cargo",  !!document.querySelector('input[name="cargo"]:checked'));
+  req("f-grupo",  $("grupo").value !== "");
+  req("f-ap",     $("apPaterno").value.trim().length >= 2);
+  req("f-am",     $("apMaterno").value.trim().length >= 2);
+  req("f-nom",    $("nombres").value.trim().length >= 2);
+  req("f-cel",    /^\d{10}$/.test($("celular").value.trim()));
+
+  var conv = (document.querySelector('input[name="convivio"]:checked') || {}).value;
+  req("f-convivio", !!conv);
+
+  if(conv === "No"){
+    req("f-motivo", $("motivo").value.trim().length >= 10);
+  } else if(conv === "Sí"){
+    req("f-docente", $("docente").value !== "");
+    if($("docente").value === "__OTRO__"){
+      req("f-docotro", $("docenteOtro").value.trim().length >= 3);
+    }
+    req("f-hora",  $("hora").value !== "");
+    req("f-lugar", $("lugar").value !== "");
+    if($("lugar").value === "__OTRO__"){
+      req("f-lugarotro", $("lugarOtro").value.trim().length >= 3);
+    }
+    req("f-traer", $("traer").value.trim().length >= 10);
+    req("f-ack",   $("ack").checked);
+  }
+
+  if(malos.length){
+    var primero = malos[0];
+    $("formerr").textContent = "Faltan " + malos.length + " dato" + (malos.length > 1 ? "s" : "") + " por completar. Revisa los campos marcados en rojo.";
+    $("formerr").classList.add("on");
+    primero.scrollIntoView({behavior:"smooth", block:"center"});
+    var foco = primero.querySelector("input, select, textarea");
+    if(foco) try{ foco.focus({preventScroll:true}); }catch(e){}
+    return false;
+  }
+  return true;
+}
+
+/* ---------------------------- Armado del payload ---------------------------- */
+function nuevoFolio(){
+  var s = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+  for(var i = 0; i < 8; i++){ r += s.charAt(Math.floor(Math.random() * s.length)); }
+  return "CNV-" + r;
+}
+
+var folioActual = nuevoFolio();
+
+function construir(){
+  var clave = $("grupo").value;
+  var g = GRUPOS.filter(function(x){ return x.c === clave; })[0] || {};
+  var conv = (document.querySelector('input[name="convivio"]:checked') || {}).value;
+  var doc = "", lug = "";
+  if(conv === "Sí"){
+    doc = $("docente").value === "__OTRO__" ? $("docenteOtro").value.trim() : $("docente").value;
+    lug = $("lugar").value === "__OTRO__" ? $("lugarOtro").value.trim() : $("lugar").value;
+  }
+  var hIni = "", hFin = "";
+  if(conv === "Sí" && $("hora").value){
+    var ini = parseInt($("hora").value, 10);
+    hIni = hhmm(ini);
+    hFin = hhmm(ini + DURACION);
+  }
+  var ap = $("apPaterno").value.trim(), am = $("apMaterno").value.trim(), no = $("nombres").value.trim();
+
+  return {
+    id:          folioActual,
+    cargo:       (document.querySelector('input[name="cargo"]:checked') || {}).value || "",
+    grupo:       clave,
+    semestre:    g.sem || "",
+    carrera:     g.car || "",
+    turno:       g.t || "",
+    apPaterno:   ap,
+    apMaterno:   am,
+    nombres:     no,
+    nombreCompleto: (ap + " " + am + " " + no).replace(/\s+/g, " ").trim(),
+    celular:     $("celular").value.trim(),
+    convivio:    conv || "",
+    motivo:      conv === "No" ? $("motivo").value.trim() : "",
+    docente:     doc,
+    horaInicio:  hIni,
+    horaFin:     hFin,
+    lugar:       lug,
+    traer:       conv === "Sí" ? $("traer").value.trim() : "",
+    enterado:    conv === "Sí" ? ($("ack").checked ? "Sí" : "No") : "No aplica"
+  };
+}
+
+/* ---------------------------- Envío ---------------------------- */
+function enviar(datos){
+  // 1) Publicado desde Apps Script -> canal directo, sin CORS.
+  if(typeof google !== "undefined" && google.script && google.script.run){
+    return new Promise(function(res, rej){
+      google.script.run
+        .withSuccessHandler(function(r){ res(r); })
+        .withFailureHandler(function(e){ rej(e); })
+        .guardarRespuesta(datos);
+    });
+  }
+  // 2) Página independiente -> POST simple (text/plain evita el preflight).
+  if(!ENDPOINT || ENDPOINT.indexOf("PEGA_AQUI") === 0){
+    return Promise.reject(new Error("SIN_ENDPOINT"));
+  }
+  return fetch(ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(datos),
+    redirect: "follow"
+  }).then(function(r){ return r.json(); });
+}
+
+$("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!validar()) return;
+
+  var btn = $("btn");
+  btn.disabled = true;
+  btn.textContent = "Enviando…";
+
+  enviar(construir()).then(function(){
+    exito();
+  }).catch(function(err){
+    btn.disabled = false;
+    btn.textContent = "Enviar respuestas";
+    var msg = (err && err.message === "SIN_ENDPOINT")
+      ? "El formulario aún no está conectado a la hoja de cálculo. Avisa al responsable (falta pegar la URL del Apps Script)."
+      : "No se pudo enviar. Revisa tu conexión a internet e inténtalo de nuevo.";
+    $("formerr").textContent = msg;
+    $("formerr").classList.add("on");
+    $("formerr").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+});
+
+function exito(){
+  var d = construir();
+  $("form").style.display = "none";
+  document.querySelector(".alert").style.display = "none";
+  $("done-msg").textContent = d.convivio === "Sí"
+    ? "Gracias. El convivio del grupo " + d.grupo + " quedó registrado con " + d.docente +
+      ", en " + d.lugar + ", de las " + d.horaInicio + " a las " + d.horaFin + " Recuerden: 1:30 h de duración y el miércoles 09 de diciembre a las 6:00 p.m. se suspenden los convivios para el encendido del árbol."
+    : "Gracias. Quedó registrado que el grupo " + d.grupo + " no realizará convivio, junto con el motivo señalado.";
+  $("folio").textContent = "Folio: " + d.id;
+  $("done").classList.add("on");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("again").addEventListener("click", function(){
+  $("form").reset();
+  folioActual = nuevoFolio();
+  $("panel-si").hidden = true;
+  $("panel-no").hidden = true;
+  $("f-docotro").hidden = true;
+  $("f-lugarotro").hidden = true;
+  poblarHoras();
+  pistaLugar();
+  Array.prototype.forEach.call(document.querySelectorAll(".field"), limpiar);
+  $("formerr").classList.remove("on");
+  $("btn").disabled = false;
+  $("btn").textContent = "Enviar respuestas";
+  $("done").classList.remove("on");
+  $("form").style.display = "";
+  document.querySelector(".alert").style.display = "";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
