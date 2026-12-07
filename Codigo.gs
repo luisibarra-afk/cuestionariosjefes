@@ -11,7 +11,7 @@ var SPREADSHEET_ID = '1M1AoCyfvXUH6hMAoBS17Ly4wQmhCcY31HueF3s9_HIc';
 var SHEET_NAME     = 'Respuestas';
 var ZONA           = 'America/Mexico_City';
 var COL_FOLIO      = 20;   // columna T — "ID de envío"
-var URL_FORMULARIO = 'https://luisibarra-afk.github.io/cuestionariosjefes/';
+var URL_FORMULARIO = 'https://cuestionariosjefes.vercel.app/';
 
 var ENCABEZADOS = [
   'Marca de tiempo', 'Cargo', 'Grupo', 'Semestre', 'Carrera', 'Turno',

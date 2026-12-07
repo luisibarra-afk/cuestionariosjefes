@@ -5,9 +5,10 @@ Cuestionario en HTML que guarda todas las respuestas en Google Sheets.
 
 | | |
 |---|---|
-| **Enlace para los jefes de grupo** | https://luisibarra-afk.github.io/cuestionariosjefes/ |
+| **Enlace para los jefes de grupo** | https://cuestionariosjefes.vercel.app/ |
 | **Hoja de respuestas** | https://docs.google.com/spreadsheets/d/1M1AoCyfvXUH6hMAoBS17Ly4wQmhCcY31HueF3s9_HIc/edit |
 | **Repositorio** | https://github.com/luisibarra-afk/cuestionariosjefes |
+| **Espejo en GitHub Pages** | https://luisibarra-afk.github.io/cuestionariosjefes/ |
 | **Apps Script (`/exec`)** | Recibe los envíos. No hace falta compartirlo. |
 
 ## Archivos
@@ -20,7 +21,7 @@ Cuestionario en HTML que guarda todas las respuestas en Google Sheets.
 
 ## Cómo está armado
 
-1. El jefe de grupo abre la página de **GitHub Pages**.
+1. El jefe de grupo abre la página en **Vercel**.
 2. Al enviar, la página hace un `POST` a la **URL `/exec` del Apps Script**
    (ya configurada en `index.html`, en la constante `ENDPOINT`).
 3. El Apps Script escribe la fila en la hoja **Respuestas**.
@@ -29,7 +30,7 @@ Cuestionario en HTML que guarda todas las respuestas en Google Sheets.
 
 1. Edita `index.html`.
 2. Sube el archivo al repositorio (`git push`, o *Add file ▸ Upload files* en GitHub).
-3. GitHub Pages se actualiza solo en uno o dos minutos.
+3. Vercel vuelve a desplegar solo en cuanto detecta el push (GitHub Pages también).
 
 Si editas `Codigo.gs`, pégalo en el editor de Apps Script y luego usa
 **Implementar ▸ Administrar implementaciones ▸ ✏️ ▸ Versión: Nueva versión ▸ Implementar**,
