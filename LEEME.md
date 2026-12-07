@@ -1,55 +1,44 @@
 # Registro de convivios navideños — Jefes y Subjefes de Grupo
 
 Cuestionario en HTML que guarda todas las respuestas en Google Sheets.
+**Ya está publicado y funcionando.**
 
-**Hoja de respuestas (ya creada):**
-https://docs.google.com/spreadsheets/d/1M1AoCyfvXUH6hMAoBS17Ly4wQmhCcY31HueF3s9_HIc/edit
+| | |
+|---|---|
+| **Enlace para los jefes de grupo** | https://luisibarra-afk.github.io/cuestionariosjefes/ |
+| **Hoja de respuestas** | https://docs.google.com/spreadsheets/d/1M1AoCyfvXUH6hMAoBS17Ly4wQmhCcY31HueF3s9_HIc/edit |
+| **Repositorio** | https://github.com/luisibarra-afk/cuestionariosjefes |
+| **Apps Script (`/exec`)** | Recibe los envíos. No hace falta compartirlo. |
 
 ## Archivos
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | El formulario. Ábrelo para revisarlo; también sirve si lo subes a un hosting propio. |
-| `Formulario.html` | Copia idéntica de `index.html`, lista para pegarse en Apps Script. |
-| `Codigo.gs` | Backend: sirve el formulario y escribe las respuestas en la hoja. |
+| `index.html` | El formulario. Es lo que GitHub Pages publica. |
+| `Codigo.gs` | Backend: recibe los envíos y escribe en la hoja. |
+| `Formulario.html` | Copia idéntica de `index.html`, por si algún día quieres servir el formulario desde el propio Apps Script. |
 
-## Publicación (opción recomendada: todo desde Apps Script)
+## Cómo está armado
 
-Con esta ruta obtienes **un solo enlace** para compartir por WhatsApp y no necesitas
-contratar hosting ni configurar nada más.
+1. El jefe de grupo abre la página de **GitHub Pages**.
+2. Al enviar, la página hace un `POST` a la **URL `/exec` del Apps Script**
+   (ya configurada en `index.html`, en la constante `ENDPOINT`).
+3. El Apps Script escribe la fila en la hoja **Respuestas**.
 
-1. Abre la hoja de cálculo → menú **Extensiones ▸ Apps Script**.
-2. En el archivo `Código.gs` que aparece, borra todo y pega el contenido de **`Codigo.gs`**.
-3. Clic en **+** (junto a "Archivos") ▸ **HTML**. Nómbralo exactamente **`Formulario`**
-   (Apps Script le añade solo la extensión `.html`).
-4. Borra el contenido de ese archivo nuevo y pega todo el contenido de **`Formulario.html`**.
-5. Guarda (💾).
-6. Ejecuta una vez la función **`prueba`** (selecciónala arriba y presiona ▶) y
-   **autoriza los permisos** cuando Google te lo pida. En la pantalla
-   "Google no ha verificado esta aplicación" entra en *Configuración avanzada ▸ Ir a (nombre del proyecto)*.
-   Esto agrega una fila de prueba a la hoja — bórrala después.
-7. Botón **Implementar ▸ Nueva implementación** ▸ engrane ▸ **Aplicación web**:
-   - *Ejecutar como:* **Yo** (`lalitocoxduran@gmail.com`)
-   - *Quién tiene acceso:* **Cualquier usuario**
-   - **Implementar**
-8. Copia la **URL de la aplicación web** (termina en `/exec`). Ese es el enlace
-   que compartes con los jefes y subjefes de grupo.
+## Cómo publicar un cambio
 
-> Si después editas el formulario, usa **Implementar ▸ Administrar implementaciones ▸
-> ✏️ ▸ Versión: Nueva versión ▸ Implementar** para que el enlace siga siendo el mismo.
+1. Edita `index.html`.
+2. Sube el archivo al repositorio (`git push`, o *Add file ▸ Upload files* en GitHub).
+3. GitHub Pages se actualiza solo en uno o dos minutos.
 
-## Publicación alternativa (formulario alojado por tu cuenta)
+Si editas `Codigo.gs`, pégalo en el editor de Apps Script y luego usa
+**Implementar ▸ Administrar implementaciones ▸ ✏️ ▸ Versión: Nueva versión ▸ Implementar**,
+para que la URL `/exec` siga siendo la misma.
 
-Si prefieres subir `index.html` a GitHub Pages, Netlify o el servidor de la escuela:
-
-1. Haz igualmente los pasos 1 a 7 de arriba (el `Formulario.html` no es necesario,
-   pero no estorba).
-2. Abre `index.html`, busca la línea 475:
-   ```js
-   var ENDPOINT = "PEGA_AQUI_LA_URL_DEL_APPS_SCRIPT";
-   ```
-   y reemplaza ese texto por tu URL `/exec`.
-3. Sube el archivo a tu hosting.
+> **Nota:** si alguien abre la URL `/exec` directamente en el navegador, verá un error
+> porque el proyecto de Apps Script no tiene el archivo HTML `Formulario`. Para que en
+> su lugar muestre un enlace al cuestionario, pega la versión actual de `Codigo.gs`
+> (su `doGet` ya contempla ese caso) y vuelve a implementar.
 
 ## Columnas que se registran
 
