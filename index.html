@@ -143,7 +143,8 @@
 
   input[type=text], input[type=tel], select, textarea{
     width:100%;
-    font:inherit; font-size:15.5px;
+    /* 16px evita que iOS haga zoom automático al enfocar el campo */
+    font:inherit; font-size:16px;
     color:var(--ink);
     background:var(--bg-accent);
     border:1px solid var(--line-strong);
