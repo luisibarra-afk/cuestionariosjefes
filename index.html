@@ -446,7 +446,7 @@
 
         <div class="field" id="f-lugar">
           <label class="lbl" for="lugar">¿Dónde se llevará a cabo el convivio? <span class="req">*</span>
-            <span class="sub" id="lugar-sub">Elige el aula. Si será en un taller u otra área, selecciona "Otro".</span>
+            <span class="sub">Elige el aula. Si será en un taller u otra área, selecciona "Otro".</span>
           </label>
           <select id="lugar" name="lugar"><option value="">— Selecciona el lugar —</option></select>
           <p class="err">Selecciona el lugar del convivio.</p>
@@ -508,7 +508,7 @@
    Si publicas el formulario DESDE Apps Script, no necesitas tocar nada:
    el envío usa google.script.run automáticamente.
    ======================================================================= */
-var ENDPOINT = "PEGA_AQUI_LA_URL_DEL_APPS_SCRIPT";
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbyj1Yk71iRV9n1Iiu8cAWILSPKjvoKfDLpZkao8DGhNE5xmK2VZQBr257h1_A67jeIO/exec";
 
 /* ---------------------------- Datos ---------------------------- */
 var GRUPOS = [
@@ -728,14 +728,6 @@ $("grupo").addEventListener("change", poblarHoras);
 $("hora").addEventListener("change", mostrarCalculo);
 
 /* ---- Lugar ---- */
-function pistaLugar(){
-  var g = grupoActual();
-  $("lugar-sub").textContent = g
-    ? "Según el horario, tu grupo está en " + g.aula + ". Si será en un taller u otra área, selecciona \"Otro\"."
-    : "Elige el aula. Si será en un taller u otra área, selecciona \"Otro\".";
-}
-$("grupo").addEventListener("change", pistaLugar);
-
 $("lugar").addEventListener("change", function(){
   var otro = this.value === "__OTRO__";
   $("f-lugarotro").hidden = !otro;
@@ -916,7 +908,6 @@ $("again").addEventListener("click", function(){
   $("f-docotro").hidden = true;
   $("f-lugarotro").hidden = true;
   poblarHoras();
-  pistaLugar();
   Array.prototype.forEach.call(document.querySelectorAll(".field"), limpiar);
   $("formerr").classList.remove("on");
   $("btn").disabled = false;
